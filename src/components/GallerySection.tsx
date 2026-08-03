@@ -44,7 +44,7 @@ export default function GallerySection() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.05 * i }}
             whileHover={{ rotate: 0, scale: 1.04, zIndex: 10 }}
-            className="group relative w-[15rem] shrink-0 snap-center rounded-xl bg-cream-50 p-2.5 pb-10 shadow-2xl shadow-black/50 lg:w-56"
+            className="group relative w-[15rem] shrink-0 snap-center rounded-xl bg-cream-50 p-2.5 pb-10 lg:w-56"
           >
             <div className="aspect-[4/5] w-full overflow-hidden rounded-lg">
               <img src={p.src} alt={p.caption} loading="lazy" className="h-full w-full object-cover" />

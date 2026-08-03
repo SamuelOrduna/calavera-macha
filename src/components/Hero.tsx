@@ -24,7 +24,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="font-eyebrow text-xs text-ember-500"
+          className="font-eyebrow text-xs text-ember-500 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]"
         >
           {hero.eyebrow}
         </motion.p>

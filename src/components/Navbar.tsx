@@ -20,7 +20,7 @@ export default function Navbar({ onCartClick }: { onCartClick: () => void }) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const CartButton = ({ className = '' }: { className?: string }) => (
+  const CartButton = ({ className = '', hideLabel = false }: { className?: string; hideLabel?: boolean }) => (
     <button
       onClick={onCartClick}
       aria-label="Ver pedido"
@@ -28,7 +28,7 @@ export default function Navbar({ onCartClick }: { onCartClick: () => void }) {
     >
       {totalCount > 0 && <EmberSweep triggerKey={totalCount} />}
       <ShoppingBag size={14} strokeWidth={2.5} />
-      Pedido
+      <span className={hideLabel ? 'hidden' : ''}>Pedido</span>
       {totalCount > 0 && (
         <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-cacao-900 px-1 font-mono text-[0.6rem] text-ember-500">
           {totalCount}
@@ -55,13 +55,14 @@ export default function Navbar({ onCartClick }: { onCartClick: () => void }) {
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
-        <a href="#inicio" className="flex shrink-0 items-center gap-2.5">
-          <img src={emblem} alt="Calavera Macha" className="h-9 w-auto sm:h-11" />
-          {/* El wordmark en cursiva es ancho -- en mobile no cabe junto al
-              tema/carrito/hamburguesa y el desborde termina recortado por el
-              overflow-x:clip global, tapando el ícono de menú. Se oculta
-              antes de sm y el logo solo ya identifica la marca. */}
-          <span className="hidden font-script text-2xl leading-none text-cream-50 light:text-cacao-900 sm:inline">
+        <a href="#inicio" className="flex min-w-0 shrink items-center gap-1.5 sm:shrink-0 sm:gap-2.5">
+          <img src={emblem} alt="Calavera Macha" className="h-8 w-auto shrink-0 sm:h-11" />
+          {/* El wordmark en cursiva es ancho -- en mobile compite por espacio
+              con tema/carrito/hamburguesa. En vez de ocultarlo se achica
+              bastante (queda chico pero legible) y se libera espacio extra
+              quitando el texto "Pedido" del botón compacto, para que nunca
+              se recorte el ícono de menú por el overflow-x:clip global. */}
+          <span className="truncate font-script text-base leading-none text-cream-50 light:text-cacao-900 sm:text-2xl">
             Calavera Macha
           </span>
         </a>
@@ -90,9 +91,9 @@ export default function Navbar({ onCartClick }: { onCartClick: () => void }) {
           <CartButton />
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2 md:hidden">
+        <div className="flex shrink-0 items-center gap-1.5 md:hidden">
           <ThemeButton className="shrink-0" />
-          <CartButton className="shrink-0 px-3 py-1.5" />
+          <CartButton className="shrink-0 px-2.5 py-1.5" hideLabel />
           <button
             className="shrink-0 text-cream-50 light:text-cacao-900"
             onClick={() => setOpen((v) => !v)}
