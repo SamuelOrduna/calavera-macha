@@ -56,8 +56,12 @@ export default function Navbar({ onCartClick }: { onCartClick: () => void }) {
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
         <a href="#inicio" className="flex shrink-0 items-center gap-2.5">
-          <img src={emblem} alt="Calavera Macha" className="h-11 w-auto" />
-          <span className="font-script text-2xl leading-none text-cream-50 light:text-cacao-900">
+          <img src={emblem} alt="Calavera Macha" className="h-9 w-auto sm:h-11" />
+          {/* El wordmark en cursiva es ancho -- en mobile no cabe junto al
+              tema/carrito/hamburguesa y el desborde termina recortado por el
+              overflow-x:clip global, tapando el ícono de menú. Se oculta
+              antes de sm y el logo solo ya identifica la marca. */}
+          <span className="hidden font-script text-2xl leading-none text-cream-50 light:text-cacao-900 sm:inline">
             Calavera Macha
           </span>
         </a>
@@ -86,11 +90,11 @@ export default function Navbar({ onCartClick }: { onCartClick: () => void }) {
           <CartButton />
         </nav>
 
-        <div className="flex items-center gap-2.5 md:hidden">
-          <ThemeButton />
-          <CartButton className="px-3 py-1.5" />
+        <div className="flex shrink-0 items-center gap-2 md:hidden">
+          <ThemeButton className="shrink-0" />
+          <CartButton className="shrink-0 px-3 py-1.5" />
           <button
-            className="text-cream-50 light:text-cacao-900"
+            className="shrink-0 text-cream-50 light:text-cacao-900"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={open}
