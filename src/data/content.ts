@@ -11,6 +11,7 @@ export function waLink(message: string) {
 
 export const nav = [
   { label: 'Sabores', href: '#sabores', highlight: true },
+  { label: 'Menú', href: '/menu' },
   { label: 'Nosotros', href: '#nosotros' },
   { label: 'Cómo la hacemos', href: '#proceso' },
   { label: 'Eventos', href: '#eventos' },
@@ -22,7 +23,7 @@ export const hero = {
   title: 'Si no pica, no es amor',
   subtitle:
     'Salsa macha 100% artesanal, tostada y molida en molcajete como en casa. Cacahuate, pepita, arándano, chapulín y más, en pequeños lotes hechos a mano por el Chef Misael Martínez.',
-  ctaPrimary: 'Pedir por WhatsApp',
+  ctaPrimary: 'Comprar ahora',
   ctaSecondary: 'Conocer la historia',
 }
 
@@ -98,7 +99,7 @@ export const process = {
 export const shop = {
   eyebrow: 'Nuestros sabores',
   title: 'Elige tu Calavera Macha',
-  subtitle: 'Arma tu pedido y lo cerramos directo por WhatsApp — sin precios en línea, sin cuentas, sin vueltas.',
+  subtitle: 'Precios en pesos mexicanos. Arma tu pedido y lo cerramos directo por WhatsApp — sin cuentas, sin vueltas.',
 }
 
 export const eventsCopy = {

@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion'
-import { MessageCircle, ArrowDown } from 'lucide-react'
+import { ShoppingBag, ArrowDown } from 'lucide-react'
 import heroPhoto from '../assets/photos/hero-producto.jpg'
 import PatternDivider from './PatternDivider'
 import { patternScallop } from '../assets/patterns'
-import { hero, waLink } from '../data/content'
+import { hero } from '../data/content'
 
 export default function Hero() {
   return (
@@ -54,12 +54,10 @@ export default function Hero() {
           className="mt-10 flex flex-col gap-4 sm:flex-row"
         >
           <a
-            href={waLink('Hola Calavera Macha! Quiero hacer un pedido 🌶️💀')}
-            target="_blank"
-            rel="noopener"
+            href="#sabores"
             className="ember-glow flex items-center justify-center gap-2 rounded-full bg-ember-500 px-7 py-3.5 font-eyebrow text-sm text-cacao-900 transition hover:scale-[1.03] hover:bg-ember-300"
           >
-            <MessageCircle size={16} strokeWidth={2.5} />
+            <ShoppingBag size={16} strokeWidth={2.5} />
             {hero.ctaPrimary}
           </a>
           <a

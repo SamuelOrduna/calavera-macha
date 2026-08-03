@@ -1,98 +1,153 @@
+export type Presentation = {
+  id: string
+  label: string
+  price: number
+}
+
 export type Product = {
   id: string
   name: string
+  category: string
+  spicy: boolean
   tagline: string
   description: string
-  specs: { label: string; value: string }[]
-  /** Sabor por temporada, sin foto/receta fija: solo se puede consultar por WhatsApp, no se agrega al carrito. */
-  consultOnly?: boolean
+  presentations: Presentation[]
   image?: string
 }
 
 export const products: Product[] = [
+  // --- Salsa Macha (picosas) ---
   {
-    id: 'cacahuate',
-    name: 'Salsa Macha de Cacahuate',
-    tagline: 'La clásica: tostada, crujiente y con el picor justo.',
+    id: 'pepita',
+    name: 'Pepita',
+    category: 'macha',
+    spicy: true,
+    tagline: 'Tueste de pepita de calabaza, con todo el picor macha.',
     description:
-      'Chiles secos tostados y molidos en molcajete, macerados en aceite con ajo y cacahuate tostado. La receta original de Calavera Macha, la que empezó todo.',
-    specs: [
-      { label: 'Base', value: 'Cacahuate tostado' },
-      { label: 'Picor', value: 'Medio' },
-      { label: 'Ideal para', value: 'Tacos, huevos, todo' },
+      'Chiles secos tostados y molidos en molcajete, macerados en aceite con ajo y pepita de calabaza tostada.',
+    presentations: [
+      { id: 'vaso-100', label: 'Vasito 100 g', price: 35 },
+      { id: 'frasco-250', label: 'Frasco 250 g', price: 100 },
     ],
   },
   {
-    id: 'pepita',
-    name: 'Salsa Macha de Pepita',
-    tagline: 'Más ligera, con el tueste de la pepita de calabaza.',
+    id: 'cacahuate',
+    name: 'Cacahuate',
+    category: 'macha',
+    spicy: true,
+    tagline: 'La clásica: tostada, crujiente y con el picor justo.',
     description:
-      'La misma base de chiles tostados, macerada con pepita de calabaza en lugar de cacahuate: un perfil más suave y aromático, ideal para quien busca algo distinto.',
-    specs: [
-      { label: 'Base', value: 'Pepita de calabaza' },
-      { label: 'Picor', value: 'Medio' },
-      { label: 'Ideal para', value: 'Ensaladas, quesos, botana' },
+      'La receta original de Calavera Macha — chiles secos tostados, ajo y cacahuate tostado, macerados hasta el punto exacto.',
+    presentations: [
+      { id: 'vaso-100', label: 'Vasito 100 g', price: 35 },
+      { id: 'frasco-250', label: 'Frasco 250 g', price: 100 },
     ],
   },
   {
     id: 'arandano',
-    name: 'Salsa Macha de Arándano',
+    name: 'Arándano',
+    category: 'macha',
+    spicy: true,
     tagline: 'El toque agridulce que no esperabas.',
-    description:
-      'Arándano deshidratado y ajonjolí se suman a la base de chiles tostados para un balance agridulce que sorprende, sin perder el carácter macha.',
-    specs: [
-      { label: 'Base', value: 'Arándano deshidratado + ajonjolí' },
-      { label: 'Picor', value: 'Medio-suave' },
-      { label: 'Ideal para', value: 'Quesos, carnes frías, pan' },
+    description: 'Arándano deshidratado sumado a la base de chiles tostados, para un balance agridulce con carácter.',
+    presentations: [
+      { id: 'vaso-100', label: 'Vasito 100 g', price: 35 },
+      { id: 'frasco-250', label: 'Frasco 250 g', price: 100 },
     ],
   },
+
+  // --- Las No Picosas (guajillo y ancho) ---
+  {
+    id: 'pepita-no-picosa',
+    name: 'Pepita (no picosa)',
+    category: 'no-picosas',
+    spicy: false,
+    tagline: 'Todo el sabor tostado, sin el piquete.',
+    description: 'Hecha con guajillo y ancho en vez de chiles picosos, con pepita de calabaza tostada.',
+    presentations: [
+      { id: 'vaso-100', label: 'Vasito 100 g', price: 35 },
+      { id: 'frasco-250', label: 'Frasco 250 g', price: 100 },
+    ],
+  },
+  {
+    id: 'cacahuate-no-picosa',
+    name: 'Cacahuate (no picosa)',
+    category: 'no-picosas',
+    spicy: false,
+    tagline: 'La clásica, en versión suave para toda la familia.',
+    description: 'Hecha con guajillo y ancho en vez de chiles picosos, con cacahuate tostado.',
+    presentations: [
+      { id: 'vaso-100', label: 'Vasito 100 g', price: 35 },
+      { id: 'frasco-250', label: 'Frasco 250 g', price: 100 },
+    ],
+  },
+
+  // --- Las Gourmet ---
   {
     id: 'chapulin',
-    name: 'Salsa Macha de Chapulín',
+    name: 'Chapulín',
+    category: 'gourmet',
+    spicy: true,
     tagline: 'Tradición mexicana en cada cucharada.',
     description:
-      'Chapulín tostado incorporado a la mezcla clásica de chiles y semillas — un homenaje a los sabores prehispánicos, con todo el crunch.',
-    specs: [
-      { label: 'Base', value: 'Chapulín tostado' },
-      { label: 'Picor', value: 'Medio' },
-      { label: 'Ideal para', value: 'Tacos, esquites, aventureros' },
+      'Chapulín tostado incorporado a la mezcla clásica de chiles y semillas — un homenaje a los sabores prehispánicos.',
+    presentations: [
+      { id: 'vaso-100', label: 'Vasito 100 g', price: 50 },
+      { id: 'frasco-250', label: 'Frasco 250 g', price: 125 },
     ],
   },
   {
-    id: 'ajos-machos',
-    name: 'Salsa Macha Ajos Machos',
-    tagline: 'Para quien ama el ajo tanto como el chile.',
+    id: 'edicion-limitada',
+    name: 'Edición Limitada',
+    category: 'gourmet',
+    spicy: true,
+    tagline: 'Sabor de temporada, tiraje limitado.',
     description:
-      'Ajo confitado a fuego lento en abundancia, mezclado con chiles secos y semillas — intensa, aromática y directa al grano.',
-    specs: [
-      { label: 'Base', value: 'Ajo confitado' },
-      { label: 'Picor', value: 'Medio-alto' },
-      { label: 'Ideal para', value: 'Carnes, pastas, pan tostado' },
+      'Arándano con almendra tostada, o nuez con cacahuate — el sabor cambia según la temporada. Pregúntanos cuál hay disponible ahora mismo.',
+    presentations: [
+      { id: 'vaso-100', label: 'Vasito 100 g', price: 50 },
+      { id: 'frasco-250', label: 'Frasco 250 g', price: 125 },
     ],
   },
+
+  // --- Chimichurri ---
   {
     id: 'chimichurri',
     name: 'Chimichurri Calavera Macha',
+    category: 'chimichurri',
+    spicy: false,
     tagline: 'La versión herbal, perfecta para la parrilla.',
-    description:
-      'Perejil, orégano, ajo y un toque de chile — nuestra vuelta al chimichurri clásico, con menos picor y toda la frescura para carnes y asados.',
-    specs: [
-      { label: 'Base', value: 'Perejil, orégano y ajo' },
-      { label: 'Picor', value: 'Suave' },
-      { label: 'Ideal para', value: 'Carnes asadas, parrilla' },
+    description: 'Perejil, orégano, ajo y un toque de chile — nuestra vuelta al chimichurri clásico.',
+    presentations: [
+      { id: 'frasco-250', label: 'Frasco 250 g', price: 80 },
+      { id: 'frasco-130', label: 'Frasco 130 g', price: 40 },
+    ],
+  },
+
+  // --- Ajos Confitados ---
+  {
+    id: 'ajos-machos',
+    name: 'Ajos Machos',
+    category: 'ajos',
+    spicy: true,
+    tagline: 'Para quien ama el ajo tanto como el chile.',
+    description: 'Ajo confitado a fuego lento con chile — intenso, aromático y directo al grano. Peso aproximado.',
+    presentations: [
+      { id: 'x1', label: 'Frasco 130 g', price: 60 },
+      { id: 'x2', label: '2 frascos 130 g', price: 100 },
     ],
   },
   {
-    id: 'especial-temporada',
-    name: 'Especial de Temporada',
-    tagline: 'Sabor sorpresa, disponibilidad limitada.',
-    description:
-      'De vez en cuando sale un sabor especial, por temporada o edición limitada. Escríbenos por WhatsApp para saber qué hay disponible ahora mismo.',
-    specs: [
-      { label: 'Disponibilidad', value: 'Por temporada' },
-      { label: 'Consulta', value: 'Directo por WhatsApp' },
+    id: 'cebollas-picositas',
+    name: 'Cebollas Picositas',
+    category: 'ajos',
+    spicy: true,
+    tagline: 'Dulces, confitadas y con su toque de picor.',
+    description: 'Cebolla confitada a fuego lento con chile — dulce y picosita a la vez. Peso aproximado.',
+    presentations: [
+      { id: 'x1', label: 'Frasco 130 g', price: 60 },
+      { id: 'x2', label: '2 frascos 130 g', price: 100 },
     ],
-    consultOnly: true,
   },
 ]
 

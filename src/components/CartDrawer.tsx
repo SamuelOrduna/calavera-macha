@@ -6,7 +6,7 @@ import { buildOrderLink } from '../lib/cartWhatsapp'
 import EmberSweep from './EmberSweep'
 
 export default function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { lines, increment, decrement, remove, clear } = useCart()
+  const { lines, totalPrice, increment, decrement, remove, clear } = useCart()
 
   // El scroll real corre sobre <html>, no sobre <body> -- hay que bloquear
   // ambos o el fondo se sigue moviendo detrás del panel en mobile.
@@ -24,6 +24,27 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
     }
   }, [open])
 
+  // El botón/gesto de "atrás" del celular no cerraba el carrito -- al no
+  // haber una entrada de historial propia, "atrás" salía del sitio en vez
+  // de cerrar el panel. Empujamos una entrada al abrir y escuchamos
+  // popstate para que atrás cierre el carrito como cualquier modal nativo.
+  useEffect(() => {
+    if (!open) return
+    window.history.pushState({ calaveraCart: true }, '')
+    const onPopState = () => onClose()
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
+
+  function requestClose() {
+    if (window.history.state?.calaveraCart) {
+      window.history.back()
+    } else {
+      onClose()
+    }
+  }
+
   return (
     <AnimatePresence>
       {open && (
@@ -32,7 +53,7 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={onClose}
+            onClick={requestClose}
             className="fixed inset-0 z-40 bg-char-950/70 backdrop-blur-sm light:bg-cacao-900/20"
           />
           <motion.aside
@@ -41,13 +62,14 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 320, damping: 34 }}
             className="glass-strong fixed inset-0 z-50 flex flex-col overflow-y-auto overscroll-contain p-6 text-cream-50 light:text-cacao-900 sm:inset-y-0 sm:left-auto sm:right-0 sm:w-full sm:max-w-sm sm:rounded-l-3xl"
+            style={{ paddingTop: 'calc(1.5rem + env(safe-area-inset-top))' }}
           >
             <div className="flex items-center justify-between">
               <h3 className="text-xl text-cream-50 light:text-cacao-900">Tu pedido</h3>
               <button
-                onClick={onClose}
+                onClick={requestClose}
                 aria-label="Cerrar pedido"
-                className="flex h-11 w-11 items-center justify-center rounded-full text-cream-100/60 transition hover:bg-cream-100/10 hover:text-cream-50 light:text-cacao-900/50 light:hover:bg-cacao-900/5 light:hover:text-cacao-900"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-cream-100/15 text-cream-100/80 transition hover:bg-cream-100/10 hover:text-cream-50 light:border-cacao-900/10 light:text-cacao-900/60 light:hover:bg-cacao-900/5 light:hover:text-cacao-900"
               >
                 <X size={22} strokeWidth={1.75} />
               </button>
@@ -63,7 +85,7 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
                 </p>
                 <a
                   href="#sabores"
-                  onClick={onClose}
+                  onClick={requestClose}
                   className="mt-5 flex items-center gap-2 rounded-full bg-ember-500 px-5 py-2.5 font-eyebrow text-xs text-cacao-900 transition hover:bg-ember-300"
                 >
                   Ver sabores
@@ -72,23 +94,31 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
               </div>
             ) : (
               <div className="mt-6 flex-1 space-y-3">
-                {lines.map(({ product, qty }) => (
-                  <div key={product.id} className="glass rounded-2xl p-3">
+                {lines.map((line) => (
+                  <div key={line.key} className="glass rounded-2xl p-3">
                     <div className="flex items-center gap-3">
-                      <p className="flex-1 font-eyebrow text-xs text-cream-50 light:text-cacao-900">
-                        {product.name}
-                      </p>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-eyebrow text-xs text-cream-50 light:text-cacao-900">
+                          {line.productName}
+                        </p>
+                        <p className="mt-0.5 font-body text-[0.7rem] text-cream-200/70 light:text-cacao-900/60">
+                          {line.presentationLabel}
+                        </p>
+                        <p className="mt-1 font-mono text-sm text-ember-500 light:text-chile-600">
+                          ${(line.price * line.qty).toLocaleString('es-MX')}
+                        </p>
+                      </div>
                       <div className="flex items-center gap-2 rounded-full bg-cream-50/10 px-1 py-1 light:bg-cacao-900/8">
                         <button
-                          onClick={() => decrement(product.id)}
+                          onClick={() => decrement(line.key)}
                           aria-label="Quitar uno"
                           className="flex h-6 w-6 items-center justify-center rounded-full text-cream-100 hover:bg-cream-50/15 light:text-cacao-900 light:hover:bg-cacao-900/10"
                         >
                           <Minus size={12} strokeWidth={2.5} />
                         </button>
-                        <span className="w-4 text-center font-mono text-xs">{qty}</span>
+                        <span className="w-4 text-center font-mono text-xs">{line.qty}</span>
                         <button
-                          onClick={() => increment(product.id)}
+                          onClick={() => increment(line.key)}
                           aria-label="Agregar uno"
                           className="flex h-6 w-6 items-center justify-center rounded-full text-cream-100 hover:bg-cream-50/15 light:text-cacao-900 light:hover:bg-cacao-900/10"
                         >
@@ -96,7 +126,7 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
                         </button>
                       </div>
                       <button
-                        onClick={() => remove(product.id)}
+                        onClick={() => remove(line.key)}
                         aria-label="Quitar del pedido"
                         className="text-cream-100/35 hover:text-chile-500 light:text-cacao-900/30 light:hover:text-chile-600"
                       >
@@ -109,9 +139,12 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
             )}
 
             <div className="mt-6 border-t border-cream-100/10 pt-4 light:border-cacao-900/10">
-              <p className="text-center font-body text-xs text-cream-200/60 light:text-cacao-900/50">
-                Sin precios en línea: te confirmamos costo y disponibilidad por WhatsApp.
-              </p>
+              <div className="flex items-center justify-between">
+                <span className="font-eyebrow text-xs text-cream-200/60 light:text-cacao-900/50">Total</span>
+                <span className="font-mono text-xl text-ember-500 light:text-chile-600">
+                  ${totalPrice.toLocaleString('es-MX')}
+                </span>
+              </div>
 
               <a
                 href={lines.length > 0 ? buildOrderLink(lines) : undefined}

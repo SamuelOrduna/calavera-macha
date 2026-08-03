@@ -1,55 +1,79 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react'
-import type { Product } from '../data/products'
+import type { Product, Presentation } from '../data/products'
 
-export type CartLine = { product: Product; qty: number }
+export type CartLine = {
+  key: string
+  productName: string
+  presentationLabel: string
+  price: number
+  qty: number
+}
 
 type CartContextValue = {
   lines: CartLine[]
   totalCount: number
-  add: (product: Product) => void
-  increment: (id: string) => void
-  decrement: (id: string) => void
-  remove: (id: string) => void
+  totalPrice: number
+  lineKey: (productId: string, presentationId: string) => string
+  qtyFor: (key: string) => number
+  add: (product: Product, presentation: Presentation) => void
+  increment: (key: string) => void
+  decrement: (key: string) => void
+  remove: (key: string) => void
   clear: () => void
 }
 
 const CartContext = createContext<CartContextValue | null>(null)
 
+function lineKey(productId: string, presentationId: string) {
+  return `${productId}:${presentationId}`
+}
+
 export function CartProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>([])
 
-  const add = (product: Product) => {
+  const add = (product: Product, presentation: Presentation) => {
+    const key = lineKey(product.id, presentation.id)
     setLines((prev) => {
-      const existing = prev.find((l) => l.product.id === product.id)
+      const existing = prev.find((l) => l.key === key)
       if (existing) {
-        return prev.map((l) => (l.product.id === product.id ? { ...l, qty: l.qty + 1 } : l))
+        return prev.map((l) => (l.key === key ? { ...l, qty: l.qty + 1 } : l))
       }
-      return [...prev, { product, qty: 1 }]
+      return [
+        ...prev,
+        {
+          key,
+          productName: product.name,
+          presentationLabel: presentation.label,
+          price: presentation.price,
+          qty: 1,
+        },
+      ]
     })
   }
 
-  const increment = (id: string) => {
-    setLines((prev) => prev.map((l) => (l.product.id === id ? { ...l, qty: l.qty + 1 } : l)))
+  const increment = (key: string) => {
+    setLines((prev) => prev.map((l) => (l.key === key ? { ...l, qty: l.qty + 1 } : l)))
   }
 
-  const decrement = (id: string) => {
-    setLines((prev) =>
-      prev
-        .map((l) => (l.product.id === id ? { ...l, qty: l.qty - 1 } : l))
-        .filter((l) => l.qty > 0),
-    )
+  const decrement = (key: string) => {
+    setLines((prev) => prev.map((l) => (l.key === key ? { ...l, qty: l.qty - 1 } : l)).filter((l) => l.qty > 0))
   }
 
-  const remove = (id: string) => {
-    setLines((prev) => prev.filter((l) => l.product.id !== id))
+  const remove = (key: string) => {
+    setLines((prev) => prev.filter((l) => l.key !== key))
   }
 
   const clear = () => setLines([])
 
+  const qtyFor = (key: string) => lines.find((l) => l.key === key)?.qty ?? 0
+
   const totalCount = useMemo(() => lines.reduce((sum, l) => sum + l.qty, 0), [lines])
+  const totalPrice = useMemo(() => lines.reduce((sum, l) => sum + l.qty * l.price, 0), [lines])
 
   return (
-    <CartContext.Provider value={{ lines, totalCount, add, increment, decrement, remove, clear }}>
+    <CartContext.Provider
+      value={{ lines, totalCount, totalPrice, lineKey, qtyFor, add, increment, decrement, remove, clear }}
+    >
       {children}
     </CartContext.Provider>
   )
