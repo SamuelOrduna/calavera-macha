@@ -1,3 +1,14 @@
+import imgPepita from '../assets/products/pepita.jpg'
+import imgCacahuate from '../assets/products/cacahuate.jpg'
+import imgArandano from '../assets/products/arandano.jpg'
+import imgPepitaNoPicosa from '../assets/products/pepita-no-picosa.jpg'
+import imgCacahuateNoPicosa from '../assets/products/cacahuate-no-picosa.jpg'
+import imgChapulin from '../assets/products/chapulin.jpg'
+import imgEdicionLimitada from '../assets/products/edicion-limitada.jpg'
+import imgChimichurri from '../assets/products/chimichurri.jpg'
+import imgAjosMachos from '../assets/products/ajos-machos.jpg'
+import imgCebollasPicositas from '../assets/products/cebollas-picositas.jpg'
+
 export type Presentation = {
   id: string
   label: string
@@ -29,6 +40,7 @@ export const products: Product[] = [
       { id: 'vaso-100', label: 'Vasito 100 g', price: 35 },
       { id: 'frasco-250', label: 'Frasco 250 g', price: 100 },
     ],
+    image: imgPepita,
   },
   {
     id: 'cacahuate',
@@ -42,6 +54,7 @@ export const products: Product[] = [
       { id: 'vaso-100', label: 'Vasito 100 g', price: 35 },
       { id: 'frasco-250', label: 'Frasco 250 g', price: 100 },
     ],
+    image: imgCacahuate,
   },
   {
     id: 'arandano',
@@ -54,6 +67,7 @@ export const products: Product[] = [
       { id: 'vaso-100', label: 'Vasito 100 g', price: 35 },
       { id: 'frasco-250', label: 'Frasco 250 g', price: 100 },
     ],
+    image: imgArandano,
   },
 
   // --- Las No Picosas (guajillo y ancho) ---
@@ -68,6 +82,7 @@ export const products: Product[] = [
       { id: 'vaso-100', label: 'Vasito 100 g', price: 35 },
       { id: 'frasco-250', label: 'Frasco 250 g', price: 100 },
     ],
+    image: imgPepitaNoPicosa,
   },
   {
     id: 'cacahuate-no-picosa',
@@ -80,6 +95,7 @@ export const products: Product[] = [
       { id: 'vaso-100', label: 'Vasito 100 g', price: 35 },
       { id: 'frasco-250', label: 'Frasco 250 g', price: 100 },
     ],
+    image: imgCacahuateNoPicosa,
   },
 
   // --- Las Gourmet ---
@@ -95,6 +111,7 @@ export const products: Product[] = [
       { id: 'vaso-100', label: 'Vasito 100 g', price: 50 },
       { id: 'frasco-250', label: 'Frasco 250 g', price: 125 },
     ],
+    image: imgChapulin,
   },
   {
     id: 'edicion-limitada',
@@ -108,6 +125,7 @@ export const products: Product[] = [
       { id: 'vaso-100', label: 'Vasito 100 g', price: 50 },
       { id: 'frasco-250', label: 'Frasco 250 g', price: 125 },
     ],
+    image: imgEdicionLimitada,
   },
 
   // --- Chimichurri ---
@@ -122,6 +140,7 @@ export const products: Product[] = [
       { id: 'frasco-250', label: 'Frasco 250 g', price: 80 },
       { id: 'frasco-130', label: 'Frasco 130 g', price: 40 },
     ],
+    image: imgChimichurri,
   },
 
   // --- Ajos Confitados ---
@@ -136,6 +155,7 @@ export const products: Product[] = [
       { id: 'x1', label: 'Frasco 130 g', price: 60 },
       { id: 'x2', label: '2 frascos 130 g', price: 100 },
     ],
+    image: imgAjosMachos,
   },
   {
     id: 'cebollas-picositas',
@@ -148,6 +168,7 @@ export const products: Product[] = [
       { id: 'x1', label: 'Frasco 130 g', price: 60 },
       { id: 'x2', label: '2 frascos 130 g', price: 100 },
     ],
+    image: imgCebollasPicositas,
   },
 ]
 
